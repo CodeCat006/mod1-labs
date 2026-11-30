@@ -13,10 +13,12 @@ public class Game extends Canvas {
     }
 
     // Create an array of 3 balls here later
-    Ball[] balls = {
-    	    new Ball(10, 20, 30, 30, 2, 3),
-    		new Ball(100, 150, 40, 40, 4, 2),
-    		new Ball(200, 50, 25, 25, 3, 5)
+    Shape[] balls = {
+    	    
+    		new Shape(10, 20, 30, 30, 2, 3, ShapeType.Oval, Color.ORANGE),
+    		new Shape(100, 150, 40, 40, 4, 2, ShapeType.Rectangle, Color.GREEN),
+    		new Shape(200, 50, 25, 25, 3, 5, ShapeType.RoundRectangle, Color.MAGENTA),
+    		new Shape(50, 100, 30)
     };
     
 
@@ -27,6 +29,8 @@ public class Game extends Canvas {
         frame.pack();
         frame.setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
         frame.setVisible(true);
+        
+        Shape.setWorld(300, 300);
 
         Timer t = new Timer();
         TimerTask tt = new TimerTask() {
@@ -48,19 +52,30 @@ public class Game extends Canvas {
     }
 
     public void draw() {
-        for (Ball b : balls) {
+        for (Shape b : balls) {
         	b.move();
         }
         this.repaint();
     }
 
     public void paint(Graphics g) {
-        g.setColor(Color.RED);
-        g.fillRect(0, 0, 300, 300);
-        g.setColor(Color.BLUE);
-        for (Ball b : balls) {
-        g.fillOval(b.x,  b.y,  b.w,  b.h);
+        g.setColor(Color.WHITE);
+        g.fillRect(0, 0, Shape.worldW, Shape.worldH);
+        
+        for (Shape b : balls) {
+        	g.setColor(b.getColor());
+        	if (b.getShapeType() == ShapeType.Oval) {
+        	    g.fillOval(b.x, b.y, b.w, b.h);
+        	} else if (b.getShapeType() == ShapeType.Rectangle) {
+        	g.fillRect(b.x,  b.y,  b.w,  b.h);
+        	} else if (b.getShapeType() == ShapeType.ThreeDRectangle) {
+            	g.fill3DRect(b.x, b.y, b.w, b.h, true);
+            	} else if (b.getShapeType() == ShapeType.RoundRectangle) {
+                	g.fillRoundRect(b.x, b.y, b.w, b.h, 15, 15);
+            	} else if (b.getShapeType() == ShapeType.Arc) {
+                	g.fillArc(b.x, b.y, b.w, b.h, 0, 270);
         }
 
             }
+}
 }
