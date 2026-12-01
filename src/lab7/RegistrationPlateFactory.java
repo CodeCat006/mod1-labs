@@ -16,6 +16,9 @@ public class RegistrationPlateFactory {
 		};
 	private static int nextIndex = 0;
 	public static RegistrationPlate getNextRegistrationPlate() {
+		if (nextIndex >= registrationPlates.length) {
+			throw new IllegalStateException("No registration plates remaining!");
+		}
 	    String number = registrationPlates[nextIndex];
 	    RegistrationPlate registrationPlate = new RegistrationPlate(number);
 	    nextIndex++;
