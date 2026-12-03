@@ -1,6 +1,6 @@
 package lab14;
 
-public abstract class Animal {
+public abstract class Animal implements Movable{
 protected AnimalType  animalType;
 private String name;
 
