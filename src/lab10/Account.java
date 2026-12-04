@@ -1,6 +1,6 @@
 package lab10;
 
-public class Account {
+public class Account implements Comparable<Account> {
 	private int id;
 	private double balance;
 	private String owner;
@@ -22,5 +22,10 @@ public void close() {
 }
 public String getDetails() {
 	return String.format("Account ID: %d | Balance: £%.2f | Owner: %s", id, balance, owner);
+}
+@Override
+public int compareTo(Account o) {
+	
+	return Double.compare(this.balance, o.balance);
 }
 }
